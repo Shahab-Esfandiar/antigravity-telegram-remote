@@ -1,0 +1,36 @@
+{
+  "name": "antigravity-telegram-remote",
+  "version": "2.0.0",
+  "description": "Local Windows bridge connecting Antigravity 2.0 Standalone Desktop (via CDP) to a private Telegram Forum Topics Supergroup.",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "antigravity",
+    "telegram",
+    "forum-topics",
+    "cdp",
+    "chrome-devtools-protocol",
+    "grammy",
+    "typescript",
+    "remote-control"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Shahab-Esfandiar/antigravity-telegram-remote.git"
+  },
+  "scripts": {
+    "start": "node --import tsx src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "chrome-remote-interface": "^0.33.2",
+    "dotenv": "^16.4.7",
+    "grammy": "^1.35.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

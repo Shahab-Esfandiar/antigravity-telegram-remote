@@ -1,0 +1,5 @@
+@echo off
+echo Stopping Antigravity Telegram Bot...
+powershell -NoProfile -Command "$root = '%~dp0'.TrimEnd('\'); $stopFile = Join-Path $root 'data\.stop'; $v2 = Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Where-Object { $_.CommandLine -match 'src[/\\]index\.ts' }; if ($v2) { New-Item -ItemType Directory -Path (Split-Path $stopFile) -Force | Out-Null; Set-Content -Path $stopFile -Value 'stop' -Force; for ($i = 0; $i -lt 24; $i++) { Start-Sleep -Milliseconds 250; if (-not (Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Where-Object { $_.CommandLine -match 'src[/\\]index\.ts' })) { break } } }; Get-CimInstance Win32_Process -Filter \"name='node.exe'\" | Where-Object { $_.CommandLine -match 'src[/\\]index\.ts|watchdog\.js|antigravity-telegram-suite[/\\]src[/\\]index\.js' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }; Remove-Item -Path $stopFile -Force -ErrorAction SilentlyContinue"
+echo Bot stopped.
+timeout /t 2 /nobreak >nul
