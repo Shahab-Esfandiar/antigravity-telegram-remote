@@ -53,8 +53,6 @@ On startup, the bot clears old clutter from the `General` topic and posts a fres
   <img src="docs/assets/architecture.jpg" alt="System Architecture" width="100%" />
 </div>
 
-### Request & Prompt Flow
-
 ```mermaid
 sequenceDiagram
     participant Phone as Telegram Forum Supergroup
