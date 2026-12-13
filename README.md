@@ -4,12 +4,12 @@
 
 # Antigravity Telegram Remote
 
-**Control your local Antigravity 2.0 Desktop agent from a private Telegram Forum Topics Supergroup.**
+*Control your local Antigravity 2.0 Desktop agent from a private Telegram Forum Topics Supergroup.*
 
 [![Node.js](https://img.shields.io/badge/Node.js-24%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7_Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![grammY](https://img.shields.io/badge/Telegram-grammY-0088CC?style=flat-square&logo=telegram&logoColor=white)](https://grammy.dev/)
-[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](#windows-silent-launchers)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](#quick-start)
 [![Tests](https://img.shields.io/badge/Tests-31_Passing-22C55E?style=flat-square)](#development--testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-A855F7?style=flat-square)](LICENSE)
 
@@ -19,29 +19,31 @@
 
 ## Overview
 
-**Antigravity Telegram Remote** is a lightweight, single-user Windows local bridge that connects the **Antigravity 2.0 Standalone Desktop App** (over Chrome DevTools Protocol on `127.0.0.1:9333`) to a private **Telegram Forum Topics Supergroup**.
+Antigravity Telegram Remote is a lightweight Windows bridge that links the Antigravity 2.0 Standalone Desktop App (via local Chrome DevTools Protocol on `127.0.0.1:9333`) to a private Telegram Forum Topics Supergroup.
 
-Instead of relying on fragile swipe-to-reply routing or leaving long-running coding sessions blocked while you step away from your desk, each Antigravity conversation maps cleanly to its own **Telegram Topic**. You can monitor progress, approve permissions, answer multiple-choice agent prompts, switch models or execution modes, and pass native slash commands straight from your phone.
+When you step away from your desk during a long coding session, your agent often pauses for a shell permission or a clarifying question. Instead of dealing with fragile reply-routing or coming back to a stalled run, this bridge maps each Antigravity conversation to its own Telegram Topic. From your phone, you can read updates, approve commands, answer multiple-choice prompts, switch models or modes, and trigger native slash commands directly.
 
 ---
 
 ## Key Features
 
-- **1:1 Forum Topic Routing** — Each Antigravity conversation maps to a dedicated Telegram Topic with automatic title sync and zero swipe-to-reply friction.
-- **Desktop-First 20-Second Prompt Watcher** — Polls desktop permission dialogs and multiple-choice questions every 2s. If you answer at your desk within 20s, Telegram stays quiet; if you're away, the bot automatically creates/opens that chat's Topic and forwards the prompt with interactive inline buttons. Whichever side acts first resolves cleanly.
-- **Live In-Place Model & Mode Control** — Switch between all live Antigravity models (including **Orchestrator** and per-model **Effort Tiers**) and execution modes (`Request Review`, `Auto`, `Turbo`) directly inside the inline menu via trusted CDP input dispatch.
-- **Native Slash Command Pass-Through** — Reserved bot commands (`/chats`, `/quota`, `/model`, `/mode`, `/status`, etc.) control the bridge; everything else (including `/btw`, `/plan`, `/compact`, `/tdd`, and custom workspace skills) is forwarded verbatim into the active Antigravity conversation.
-- **Live Sidebar Sync & Non-Destructive Archiving** — `/chats` mirrors your real desktop sidebar (filtering out headless subagent runs). Deleting a conversation on desktop automatically closes and archives its Telegram Topic; closing a Topic on Telegram never deletes your Antigravity conversation.
-- **Clean Lifecycle UX** — Automatically clears previous `General` topic clutter on startup, posts the main control panel, and delivers a graceful offline notice (`🔴 Antigravity Remote v2 Stopped`) when stopped via `Stop Bot.bat`.
-- **Visual Quota Monitoring** — Displays per-model remaining capacity with continuous color-coded progress bars (`🟢` / `🟡` / `🔴`).
+#### 1:1 Forum Topic Routing
+Every Antigravity conversation gets its own dedicated Telegram Topic with automatic title syncing. Just open a topic and type normally, with no swipe-to-reply routing needed.
 
----
+#### Desktop-First Prompt Watcher (20s Delay)
+The bridge polls desktop permission dialogs and multiple-choice questions every 2 seconds. If you answer at your desk within 20 seconds, Telegram stays completely quiet. If you are away, the bot automatically opens that chat's Topic and forwards the prompt with interactive buttons. Whichever side responds first resolves cleanly.
 
-## Mobile Experience
+#### In-Place Model & Mode Switching
+Switch between live Antigravity models (including *Orchestrator* and individual *Effort Tiers*) as well as execution modes (`Request Review`, `Auto`, `Turbo`) right inside the inline menu using trusted CDP mouse dispatch.
 
-<div align="center">
-  <img src="docs/assets/telegram-ui.jpg" alt="Antigravity Telegram Remote Mobile UI" width="100%" />
-</div>
+#### Native Slash Command Pass-Through
+Built-in bot commands like `/chats`, `/quota`, `/model`, `/mode`, and `/status` control the bridge itself. Any other slash command (including `/btw`, `/plan`, `/compact`, `/tdd`, or custom workspace skills) is passed straight through to Antigravity verbatim.
+
+#### Live Sidebar Sync & Safe Archiving
+The `/chats` list mirrors your real desktop sidebar and filters out headless subagent runs. Deleting a chat on desktop automatically closes and archives its Telegram Topic, while closing a Topic in Telegram *never* deletes the underlying Antigravity conversation.
+
+#### Clean Lifecycle & Quota View
+On startup, the bot clears old clutter from the `General` topic and posts a fresh control panel. When stopped through `Stop Bot.bat`, it sends a graceful offline notice (`🔴 Antigravity Remote v2 Stopped`) before exiting. You can also check remaining model capacity anytime with `/quota`, rendered as color-coded progress bars (`🟢` / `🟡` / `🔴`).
 
 ---
 
@@ -85,21 +87,22 @@ sequenceDiagram
 
 ## Performance & Engineering Highlights
 
-Built for continuous background execution on Windows with minimal CPU, RAM, and GPU/layout overhead:
+Designed to sit quietly in the background on Windows without eating CPU, RAM, or causing layout thrashing in the desktop app:
 
-| Operation | Optimization | Measured Live Latency |
+| Operation | How it stays fast | Measured Live Latency |
 | --- | --- | --- |
-| **Idle Prompt Poll** | Persistent pooled CDP WebSocket + splash-target filtering + cheap DOM pre-checks | **1–2 ms** |
-| **Sidebar Chat List (`30` chats)** | Single Redux state eval (`trajectorySummaries`) | **1 ms** |
-| **Model & Effort-Tier Discovery** | React fiber extraction with trusted CDP hover fallback | **374 ms** (down from ~4.0 s) |
-| **Mode / Model Read** | Cached DOM selector read over pooled socket | **1–2 ms** |
-| **Account Lookup** | Direct Redux `userStatus` read | **1 ms** |
-| **Resident Memory (RSS)** | Zero native C++ dependencies; atomic JSON state + bounded caches | **~69 MB** |
+| Idle Prompt Poll | Persistent pooled CDP WebSocket, splash-target filtering, and cheap DOM pre-checks | `1-2 ms` |
+| Sidebar Chat List (30 chats) | Single Redux state read (`trajectorySummaries`) | `1 ms` |
+| Model & Effort-Tier Discovery | Direct React fiber extraction with trusted CDP hover fallback | `374 ms` *(down from ~4.0 s)* |
+| Mode / Model Read | Direct DOM selector read over the pooled socket | `1-2 ms` |
+| Account Lookup | Direct Redux `userStatus` read | `1 ms` |
+| Resident Memory (RSS) | Pure TypeScript/Node with zero native C++ addons and bounded caches | `~69 MB` |
 
-Additional reliability guarantees:
-- **Turn-Fingerprinted Responses**: Captures `{ assistantTurnCount, lastAssistantHash }` before every send and serializes operations through a single FIFO queue so stale replies are never returned on new turns.
-- **Trusted CDP Input Dispatch**: Uses real `Input.dispatchMouseEvent` (`mousePressed` / `mouseReleased` / `mouseMoved`) so Base UI dropdowns and popovers respond identically to physical clicks.
-- **Atomic Coalesced State Writes**: `data/state.json` uses serialized write-temp-and-rename persistence to prevent file corruption or Windows rename races.
+A few architectural choices that keep daily use reliable:
+
+- *Turn-fingerprinted responses:* Before sending any message, the bridge captures `{ assistantTurnCount, lastAssistantHash }` and serializes chat actions in a single FIFO queue so stale replies are never returned on a new turn.
+- *Trusted CDP input:* Uses real `Input.dispatchMouseEvent` events (`mousePressed`, `mouseReleased`, `mouseMoved`) so Base UI menus and dropdowns behave identically to physical clicks.
+- *Atomic state writes:* Local state in `data/state.json` is persisted through a serialized temp-file-and-rename queue to avoid file corruption or Windows rename races.
 
 ---
 
@@ -107,11 +110,11 @@ Additional reliability guarantees:
 
 ### Prerequisites
 
-- **Windows 10/11**
-- **Node.js 24+**
-- **Antigravity 2.0 Standalone Desktop App** launched with `--remote-debugging-port=9333`
-- A **Telegram Bot Token** from [@BotFather](https://t.me/BotFather)
-- A private **Telegram Supergroup** with **Topics** enabled (add your bot as an Admin with `Manage Topics` and `Delete Messages` permissions)
+- Windows 10 or 11
+- Node.js 24+
+- Antigravity 2.0 Standalone Desktop App launched with `--remote-debugging-port=9333`
+- A Telegram Bot Token from [@BotFather](https://t.me/BotFather)
+- A private Telegram Supergroup with *Topics* enabled (add the bot as an Admin with `Manage Topics` and `Delete Messages` permissions)
 
 ### 1. Clone & Install
 
@@ -123,7 +126,7 @@ npm install
 
 ### 2. Configure Environment
 
-Copy `.env.example` to `.env` and fill in your values:
+Copy `.env.example` to `.env` and fill in your credentials:
 
 ```bash
 copy .env.example .env
@@ -143,12 +146,14 @@ DESKTOP_PROMPT_DELAY_SEC=20
 npm start
 ```
 
-Or use the included **Windows Silent Launchers** (no visible terminal window):
+If you prefer running without a visible terminal window, use the included Windows launchers:
 
-- **`Launch Antigravity + Bot.vbs`** — Starts Antigravity with `--remote-debugging-port=9333` (if not already running) and launches the bridge silently in the background.
-- **`Start Bot Only.vbs`** — Starts only the Telegram bridge silently.
-- **`Stop Bot.bat`** — Triggers a graceful shutdown (sends the offline notification to Telegram before exiting).
-- **`Install Shortcuts.bat`** — Creates Desktop shortcuts and optionally registers Windows Startup auto-launch.
+| Launcher | Purpose |
+| --- | --- |
+| `Launch Antigravity + Bot.vbs` | Starts Antigravity with `--remote-debugging-port=9333` (if not running) and launches the bot silently |
+| `Start Bot Only.vbs` | Starts only the Telegram bridge in the background |
+| `Stop Bot.bat` | Triggers a graceful shutdown and sends the offline notice to Telegram |
+| `Install Shortcuts.bat` | Creates Desktop shortcuts and optionally adds the bridge to Windows Startup |
 
 ---
 
@@ -157,14 +162,14 @@ Or use the included **Windows Silent Launchers** (no visible terminal window):
 | Command | Description |
 | --- | --- |
 | `/menu` | Open the main control panel in the `General` topic |
-| `/chats` | List live desktop conversations and open/focus their Telegram Topic |
+| `/chats` | List live desktop conversations and open or focus their Telegram Topic |
 | `/model` | View and switch the active AI model, Orchestrator, and effort tier in place |
 | `/mode` | Switch execution mode (`Request Review`, `Auto`, `Turbo`) in place |
 | `/quota` | Check remaining model quota with color-coded progress bars |
 | `/status` | Inspect CDP connection health, active chat, model, and mode |
 | `/accounts` | View the signed-in Antigravity account |
-| `/btw <prompt>` | Pass-through native `/btw` side-question directly to Antigravity |
-| `/<any-skill>` | Any non-reserved slash command is forwarded verbatim to Antigravity |
+| `/btw <prompt>` | Forward a native `/btw` side-question directly to Antigravity |
+| `/<any-skill>` | Forward any non-reserved slash command verbatim to Antigravity |
 
 ---
 
@@ -198,16 +203,16 @@ Or use the included **Windows Silent Launchers** (no visible terminal window):
 
 ## Security & Privacy
 
-- **Strict Single-User Allowlist**: Every Telegram update is verified against both `ALLOWED_USER_ID` and `FORUM_CHAT_ID`; unauthorized senders and groups are silently ignored.
-- **Local-Only CDP**: Connects exclusively to `127.0.0.1` — never exposes your desktop to the network.
-- **Sanctioned UI Interaction Only**: Never reads or mutates `state.vscdb`, OS credential stores, or undocumented auth files.
-- **Secret Hygiene**: `.env` and `data/state.json` are strictly gitignored and never logged.
+- *Single-user allowlist:* Every incoming update is verified against both `ALLOWED_USER_ID` and `FORUM_CHAT_ID`. Unauthorized users and chats are silently ignored.
+- *Local-only CDP:* Connects exclusively to `127.0.0.1` and never exposes your machine over the network.
+- *Sanctioned UI interaction:* Never reads or modifies `state.vscdb`, OS credential stores, or internal auth files.
+- *Secret hygiene:* `.env` and `data/state.json` stay strictly gitignored and are never printed to logs.
 
 ---
 
 ## Development & Testing
 
-This project uses Node's built-in `node:test` runner with strict TypeScript checking:
+Built with Node's native `node:test` runner and strict TypeScript typechecking:
 
 ```bash
 # Typecheck
