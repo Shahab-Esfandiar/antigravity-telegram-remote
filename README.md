@@ -88,7 +88,7 @@ Designed to sit quietly in the background on Windows without eating CPU, RAM, or
 | :--- | :--- | :--- |
 | **Idle Prompt Poll** | Persistent pooled CDP WebSocket, splash-target filtering, and cheap DOM pre-checks | `1-2 ms` |
 | **Sidebar Chat List (30 chats)** | Single Redux state read (`trajectorySummaries`) | `1 ms` |
-| **Model & Effort-Tier Discovery** | Direct React fiber extraction with trusted CDP hover fallback | `374 ms` *(down from ~4.0 s)* |
+| **Model & Effort-Tier Discovery** | Direct React fiber extraction with trusted CDP hover fallback | `374 ms` |
 | **Mode / Model Read** | Direct DOM selector read over the pooled socket | `1-2 ms` |
 | **Account Lookup** | Direct Redux `userStatus` read | `1 ms` |
 | **Resident Memory (RSS)** | Pure TypeScript/Node with zero native C++ addons and bounded caches | `~69 MB` |
@@ -132,7 +132,7 @@ BOT_TOKEN=123456789:your-telegram-bot-token-here
 ALLOWED_USER_ID=123456789
 FORUM_CHAT_ID=-1001234567890
 CDP_PORT=9333
-DESKTOP_PROMPT_DELAY_SEC=20
+DESKTOP_PROMPT_DELAY_SEC=10
 ```
 
 ### 3. Run
