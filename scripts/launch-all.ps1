@@ -29,7 +29,11 @@ if ((Test-Path $V2Env) -and (Test-Path $V2Entry)) {
     $runningV2 = Get-CimInstance Win32_Process -Filter "name='node.exe'" -ErrorAction SilentlyContinue |
         Where-Object { $_.CommandLine -match 'src[/\\]index\.ts' }
     if (-not $runningV2) {
-        Start-Process -FilePath 'node' -ArgumentList '--import', 'tsx', 'src/index.ts' -WorkingDirectory $Root -WindowStyle Hidden
+        $nodeArgs = @('--import', 'tsx', 'src/index.ts')
+        if (-not $BotOnly) {
+            $nodeArgs += '--exit-with-host'
+        }
+        Start-Process -FilePath 'node' -ArgumentList $nodeArgs -WorkingDirectory $Root -WindowStyle Hidden
     }
 } else {
     $running = Get-CimInstance Win32_Process -Filter "name='node.exe'" -ErrorAction SilentlyContinue |

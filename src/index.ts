@@ -4,9 +4,11 @@ import { dirname, join } from 'node:path';
 import { loadConfig } from './config.js';
 import { StateStore } from './state.js';
 import { createTelegramApp } from './telegram/bot.js';
+import { HostExitWatcher, isCdpHostAlive } from './watchers/host_exit_watcher.js';
 
 async function main(): Promise<void> {
   const config = loadConfig();
+  const exitWithHost = process.argv.includes('--exit-with-host');
   const store = new StateStore(config.statePath);
   await store.load();
 
@@ -17,6 +19,7 @@ async function main(): Promise<void> {
 
   let stopping = false;
   let stopWatcher: NodeJS.Timeout | null = null;
+  let hostWatcher: HostExitWatcher | null = null;
   const shutdown = async () => {
     if (stopping) return;
     stopping = true;
@@ -24,9 +27,18 @@ async function main(): Promise<void> {
       clearInterval(stopWatcher);
       stopWatcher = null;
     }
+    hostWatcher?.stop();
     await app.stop();
     process.exit(0);
   };
+
+  if (exitWithHost) {
+    hostWatcher = new HostExitWatcher({
+      isAlive: () => isCdpHostAlive(config.cdpPort),
+      onHostExited: () => shutdown(),
+    });
+    hostWatcher.start();
+  }
 
   stopWatcher = setInterval(() => {
     void access(stopFilePath)

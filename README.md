@@ -145,7 +145,7 @@ If you prefer running without a visible terminal window, use the included Window
 
 | Launcher | Purpose |
 | :--- | :--- |
-| `Launch Antigravity + Bot.vbs` | Starts Antigravity with `--remote-debugging-port=9333` (if not running) and launches the bot silently |
+| `Launch Antigravity + Bot.vbs` | Starts Antigravity with `--remote-debugging-port=9333` (if not running), launches the bot silently, and automatically stops the bot when Antigravity exits |
 | `Start Bot Only.vbs` | Starts only the Telegram bridge in the background |
 | `Stop Bot.bat` | Triggers a graceful shutdown and sends the offline notice to Telegram |
 | `Install Shortcuts.bat` | Creates Desktop shortcuts and optionally adds the bridge to Windows Startup |
@@ -213,7 +213,7 @@ Built with Node's native `node:test` runner and strict TypeScript typechecking:
 # Typecheck
 npm run typecheck
 
-# Run all 31 unit & contract tests
+# Run all 34 unit & contract tests
 npm test
 ```
 
