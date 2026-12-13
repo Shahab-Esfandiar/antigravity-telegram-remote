@@ -10,7 +10,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7_Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![grammY](https://img.shields.io/badge/Telegram-grammY-0088CC?style=flat-square&logo=telegram&logoColor=white)](https://grammy.dev/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](#quick-start)
-[![Tests](https://img.shields.io/badge/Tests-31_Passing-22C55E?style=flat-square)](#development--testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-A855F7?style=flat-square)](LICENSE)
 
 </div>
