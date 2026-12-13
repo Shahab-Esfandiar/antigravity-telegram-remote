@@ -37,21 +37,11 @@ Instead of relying on fragile swipe-to-reply routing or leaving long-running cod
 
 ---
 
-## Mobile Experience
-
-<div align="center">
-  <img src="docs/assets/telegram-ui.jpg" alt="Antigravity Telegram Remote Mobile UI" width="100%" />
-</div>
-
----
-
 ## Architecture
 
 <div align="center">
   <img src="docs/assets/architecture.jpg" alt="System Architecture" width="100%" />
 </div>
-
-### Request & Prompt Flow
 
 ```mermaid
 sequenceDiagram
