@@ -25,35 +25,31 @@ When you step away from your desk during a long coding session, your agent often
 
 ---
 
-## Key Features
+## ✨ Key Features
 
-#### 1:1 Forum Topic Routing
-Every Antigravity conversation gets its own dedicated Telegram Topic with automatic title syncing. Just open a topic and type normally, with no swipe-to-reply routing needed.
+#### 1. Forum Topic Routing
+*Every Antigravity conversation gets its own dedicated Telegram Topic with automatic title syncing. Just open a topic and type normally, with no swipe-to-reply routing needed.*
 
-#### Desktop-First Prompt Watcher (20s Delay)
-The bridge polls desktop permission dialogs and multiple-choice questions every 2 seconds. If you answer at your desk within 20 seconds, Telegram stays completely quiet. If you are away, the bot automatically opens that chat's Topic and forwards the prompt with interactive buttons. Whichever side responds first resolves cleanly.
+#### 2. Desktop-First Prompt Watcher (10s Delay)
+*The bridge polls desktop permission dialogs and multiple-choice questions every 2 seconds. If you answer at your desk within 20 seconds, Telegram stays completely quiet. If you are away, the bot automatically opens that chat's Topic and forwards the prompt with interactive buttons. Whichever side responds first resolves cleanly.*
 
-#### In-Place Model & Mode Switching
-Switch between live Antigravity models (including *Orchestrator* and individual *Effort Tiers*) as well as execution modes (`Request Review`, `Auto`, `Turbo`) right inside the inline menu using trusted CDP mouse dispatch.
+#### 3. In-Place Model & Mode Switching:
+*Switch between live Antigravity models (including **Orchestrator** and individual **Effort Tiers**) as well as execution modes (`Request Review`, `Auto`, `Turbo`) right inside the inline menu using trusted CDP mouse dispatch.*
 
-#### Native Slash Command Pass-Through
-Built-in bot commands like `/chats`, `/quota`, `/model`, `/mode`, and `/status` control the bridge itself. Any other slash command (including `/btw`, `/plan`, `/compact`, `/tdd`, or custom workspace skills) is passed straight through to Antigravity verbatim.
+#### 4. Native Slash Command Pass-Through
+*Built-in bot commands like `/chats`, `/quota`, `/model`, `/mode`, and `/status` control the bridge itself. Any other slash command (including `/btw`, `/plan`, `/compact`, `/tdd`, or custom workspace skills) is passed straight through to Antigravity verbatim.*
 
-#### Live Sidebar Sync & Safe Archiving
-The `/chats` list mirrors your real desktop sidebar and filters out headless subagent runs. Deleting a chat on desktop automatically closes and archives its Telegram Topic, while closing a Topic in Telegram *never* deletes the underlying Antigravity conversation.
+#### 5. Live Sidebar Sync & Safe Archiving
+*The `/chats` list mirrors your real desktop sidebar and filters out headless subagent runs. Deleting a chat on desktop automatically closes and archives its Telegram Topic, while closing a Topic in Telegram *never* deletes the underlying Antigravity conversation.*
 
-#### Clean Lifecycle & Quota View
-On startup, the bot clears old clutter from the `General` topic and posts a fresh control panel. When stopped through `Stop Bot.bat`, it sends a graceful offline notice (`🔴 Antigravity Remote v2 Stopped`) before exiting. You can also check remaining model capacity anytime with `/quota`, rendered as color-coded progress bars (`🟢` / `🟡` / `🔴`).
+#### 6. Clean Lifecycle & Quota View
+*On startup, the bot clears old clutter from the `General` topic and posts a fresh control panel. When stopped through `Stop Bot.bat`, it sends a graceful offline notice (`🔴 Antigravity Remote v2 Stopped`) before exiting. You can also check remaining model capacity anytime with `/quota`, rendered as color-coded progress bars (`🟢` / `🟡` / `🔴`).*
 
 ---
-
-## Architecture
 
 <div align="center">
   <img src="docs/assets/architecture.jpg" alt="System Architecture" width="100%" />
 </div>
-
-### Request & Prompt Flow
 
 ```mermaid
 sequenceDiagram
@@ -85,28 +81,28 @@ sequenceDiagram
 
 ---
 
-## Performance & Engineering Highlights
+## ⚙️ Performance & Engineering Highlights
 
 Designed to sit quietly in the background on Windows without eating CPU, RAM, or causing layout thrashing in the desktop app:
 
 | Operation | How it stays fast | Measured Live Latency |
-| --- | --- | --- |
-| Idle Prompt Poll | Persistent pooled CDP WebSocket, splash-target filtering, and cheap DOM pre-checks | `1-2 ms` |
-| Sidebar Chat List (30 chats) | Single Redux state read (`trajectorySummaries`) | `1 ms` |
-| Model & Effort-Tier Discovery | Direct React fiber extraction with trusted CDP hover fallback | `374 ms` *(down from ~4.0 s)* |
-| Mode / Model Read | Direct DOM selector read over the pooled socket | `1-2 ms` |
-| Account Lookup | Direct Redux `userStatus` read | `1 ms` |
-| Resident Memory (RSS) | Pure TypeScript/Node with zero native C++ addons and bounded caches | `~69 MB` |
+| :--- | :--- | :--- |
+| **Idle Prompt Poll** | Persistent pooled CDP WebSocket, splash-target filtering, and cheap DOM pre-checks | `1-2 ms` |
+| **Sidebar Chat List (30 chats)** | Single Redux state read (`trajectorySummaries`) | `1 ms` |
+| **Model & Effort-Tier Discovery** | Direct React fiber extraction with trusted CDP hover fallback | `374 ms` *(down from ~4.0 s)* |
+| **Mode / Model Read** | Direct DOM selector read over the pooled socket | `1-2 ms` |
+| **Account Lookup** | Direct Redux `userStatus` read | `1 ms` |
+| **Resident Memory (RSS)** | Pure TypeScript/Node with zero native C++ addons and bounded caches | `~69 MB` |
 
 A few architectural choices that keep daily use reliable:
 
-- *Turn-fingerprinted responses:* Before sending any message, the bridge captures `{ assistantTurnCount, lastAssistantHash }` and serializes chat actions in a single FIFO queue so stale replies are never returned on a new turn.
-- *Trusted CDP input:* Uses real `Input.dispatchMouseEvent` events (`mousePressed`, `mouseReleased`, `mouseMoved`) so Base UI menus and dropdowns behave identically to physical clicks.
-- *Atomic state writes:* Local state in `data/state.json` is persisted through a serialized temp-file-and-rename queue to avoid file corruption or Windows rename races.
+- **Turn-fingerprinted responses:** *Before sending any message, the bridge captures `{ assistantTurnCount, lastAssistantHash }` and serializes chat actions in a single FIFO queue so stale replies are never returned on a new turn.*
+- **Trusted CDP input:** *Uses real `Input.dispatchMouseEvent` events (`mousePressed`, `mouseReleased`, `mouseMoved`) so Base UI menus and dropdowns behave identically to physical clicks.*
+- **Atomic state writes:** *Local state in `data/state.json` is persisted through a serialized temp-file-and-rename queue to avoid file corruption or Windows rename races.*
 
 ---
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Prerequisites
 
@@ -114,12 +110,12 @@ A few architectural choices that keep daily use reliable:
 - Node.js 24+
 - Antigravity 2.0 Standalone Desktop App launched with `--remote-debugging-port=9333`
 - A Telegram Bot Token from [@BotFather](https://t.me/BotFather)
-- A private Telegram Supergroup with *Topics* enabled (add the bot as an Admin with `Manage Topics` and `Delete Messages` permissions)
+- A private Telegram Supergroup with **Topics** enabled (add the bot as an Admin with `Manage Topics` and `Delete Messages` permissions)
 
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/Shahab-Esfandiar/antigravity-telegram-remote.git
+git clone [https://github.com/Shahab-Esfandiar/antigravity-telegram-remote.git](https://github.com/Shahab-Esfandiar/antigravity-telegram-remote.git)
 cd antigravity-telegram-remote
 npm install
 ```
@@ -149,7 +145,7 @@ npm start
 If you prefer running without a visible terminal window, use the included Windows launchers:
 
 | Launcher | Purpose |
-| --- | --- |
+| :--- | :--- |
 | `Launch Antigravity + Bot.vbs` | Starts Antigravity with `--remote-debugging-port=9333` (if not running) and launches the bot silently |
 | `Start Bot Only.vbs` | Starts only the Telegram bridge in the background |
 | `Stop Bot.bat` | Triggers a graceful shutdown and sends the offline notice to Telegram |
@@ -157,10 +153,10 @@ If you prefer running without a visible terminal window, use the included Window
 
 ---
 
-## Telegram Commands
+## 💬 Telegram Commands
 
 | Command | Description |
-| --- | --- |
+| :--- | :--- |
 | `/menu` | Open the main control panel in the `General` topic |
 | `/chats` | List live desktop conversations and open or focus their Telegram Topic |
 | `/model` | View and switch the active AI model, Orchestrator, and effort tier in place |
@@ -173,7 +169,7 @@ If you prefer running without a visible terminal window, use the included Window
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 ├── src/
@@ -201,16 +197,16 @@ If you prefer running without a visible terminal window, use the included Window
 
 ---
 
-## Security & Privacy
+## 🔐 Security & Privacy
 
-- *Single-user allowlist:* Every incoming update is verified against both `ALLOWED_USER_ID` and `FORUM_CHAT_ID`. Unauthorized users and chats are silently ignored.
-- *Local-only CDP:* Connects exclusively to `127.0.0.1` and never exposes your machine over the network.
-- *Sanctioned UI interaction:* Never reads or modifies `state.vscdb`, OS credential stores, or internal auth files.
-- *Secret hygiene:* `.env` and `data/state.json` stay strictly gitignored and are never printed to logs.
+- **Single-user allowlist:** *Every incoming update is verified against both `ALLOWED_USER_ID` and `FORUM_CHAT_ID`. Unauthorized users and chats are silently ignored.*
+- **Local-only CDP:** *Connects exclusively to `127.0.0.1` and never exposes your machine over the network.*
+- **Sanctioned UI interaction:** *Never reads or modifies `state.vscdb`, OS credential stores, or internal auth files.*
+- **Secret hygiene:** *`.env` and `data/state.json` stay strictly gitignored and are never printed to logs.*
 
 ---
 
-## Development & Testing
+## 🧪 Development & Testing
 
 Built with Node's native `node:test` runner and strict TypeScript typechecking:
 
@@ -224,6 +220,6 @@ npm test
 
 ---
 
-## License
+## 📄 License
 
 Released under the [MIT License](LICENSE).
