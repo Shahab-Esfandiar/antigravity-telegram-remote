@@ -26,22 +26,22 @@ When you step away from your desk during a long coding session, your agent often
 
 ## ✨ Key Features
 
-#### 1. Forum Topic Routing
+### 1. Forum Topic Routing
 *Every Antigravity conversation gets its own dedicated Telegram Topic with automatic title syncing. Just open a topic and type normally, with no swipe-to-reply routing needed.*
 
-#### 2. Desktop-First Prompt Watcher (10s Delay)
+### 2. Desktop-First Prompt Watcher (10s Delay)
 *The bridge polls desktop permission dialogs and multiple-choice questions every 2 seconds. If you answer at your desk within 20 seconds, Telegram stays completely quiet. If you are away, the bot automatically opens that chat's Topic and forwards the prompt with interactive buttons. Whichever side responds first resolves cleanly.*
 
-#### 3. In-Place Model & Mode Switching:
+### 3. In-Place Model & Mode Switching:
 *Switch between live Antigravity models (including **Orchestrator** and individual **Effort Tiers**) as well as execution modes (`Request Review`, `Auto`, `Turbo`) right inside the inline menu using trusted CDP mouse dispatch.*
 
-#### 4. Native Slash Command Pass-Through
+### 4. Native Slash Command Pass-Through
 *Built-in bot commands like `/chats`, `/quota`, `/model`, `/mode`, and `/status` control the bridge itself. Any other slash command (including `/btw`, `/plan`, `/compact`, `/tdd`, or custom workspace skills) is passed straight through to Antigravity verbatim.*
 
-#### 5. Live Sidebar Sync & Safe Archiving
+### 5. Live Sidebar Sync & Safe Archiving
 *The `/chats` list mirrors your real desktop sidebar and filters out headless subagent runs. Deleting a chat on desktop automatically closes and archives its Telegram Topic, while closing a Topic in Telegram *never* deletes the underlying Antigravity conversation.*
 
-#### 6. Clean Lifecycle & Quota View
+### 6. Clean Lifecycle & Quota View
 *On startup, the bot clears old clutter from the `General` topic and posts a fresh control panel. When stopped through `Stop Bot.bat`, it sends a graceful offline notice (`🔴 Antigravity Remote v2 Stopped`) before exiting. You can also check remaining model capacity anytime with `/quota`, rendered as color-coded progress bars (`🟢` / `🟡` / `🔴`).*
 
 ---
